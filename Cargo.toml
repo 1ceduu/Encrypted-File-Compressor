@@ -1,0 +1,20 @@
+[package]
+name = "secure-zip"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A small Windows utility for creating 7z archives with encrypted filenames and contents."
+
+[dependencies]
+anyhow = "1.0"
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "clipboard"] }
+rfd = { version = "0.18", default-features = false }
+tempfile = "3"
+zeroize = "1"
+sevenz-rust2 = { version = "0.27", default-features = false, features = ["aes256", "compress"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
